@@ -1,81 +1,65 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Axcelest Games — Neon Vanguard</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #0b0e14;
-      color: #e6edf3;
-      line-height: 1.6;
-      padding: 24px;
-    }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 12px;
-      padding: 32px;
-    }
-    h1 { font-size: 2rem; color: #58a6ff; margin-bottom: 8px; }
-    h2 { font-size: 1.3rem; color: #e6edf3; margin: 28px 0 12px; border-bottom: 1px solid #30363d; padding-bottom: 6px; }
-    p { margin-bottom: 14px; color: #c9d1d9; }
-    .btn {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 12px 20px;
-      background: #238636;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-    .btn:hover { background: #2ea043; }
-    a { color: #58a6ff; }
-    footer {
-      margin-top: 32px;
-      font-size: 0.85rem;
-      color: #8b949e;
-      text-align: center;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axcelest Games</title>
+  <meta name="description" content="Estúdio independente de jogos digitais. Conheça As Cinzas dos Valença e Neon Vanguard.">
+  <meta property="og:title" content="Axcelest Games">
+  <meta property="og:image" content="https://axcelestgames.github.io/img/emblema.webp">
+  <link rel="icon" href="img/icone.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Axcelest Games</h1>
-    <p>Estúdio independente de desenvolvimento de jogos digitais.</p>
+  <canvas id="ceu" aria-hidden="true"></canvas>
 
-    <h2>Neon Vanguard</h2>
-    <p>
-      <strong>Neon Vanguard</strong> é o nosso jogo disponível para download na Amazon Appstore.
-      Baixe agora e confira a experiência completa.
-    </p>
-    <a class="btn" href="https://www.amazon.com/gp/product/B0HTSDF8PM" target="_blank" rel="noopener noreferrer">
-      Ver Neon Vanguard na Amazon Appstore
-    </a>
+  <header class="topo">
+    <a href="#inicio" class="marca"><img src="img/icone.png" alt="" width="34" height="34">Axcelest Games</a>
+    <nav>
+      <a href="#jogos">Jogos</a>
+      <a href="#diario">Diário</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
 
-    <h2>Política de Privacidade</h2>
-    <p>
-      A <strong>Axcelest Games</strong> respeita a privacidade dos jogadores. Nossos aplicativos podem exibir
-      anúncios fornecidos por parceiros terceiros, como o <strong>Google AdMob</strong>, que podem utilizar
-      identificadores de dispositivo e dados de uso de forma anônima para exibição de anúncios relevantes e
-      prevenção de fraudes, em conformidade com as políticas do Google.
-    </p>
-    <p>
-      Não coletamos nem vendemos informações pessoais diretamente. Caso tenha dúvidas sobre esta política
-      ou sobre nossos jogos, entre em contato pelo e-mail abaixo.
-    </p>
+  <main id="inicio">
+    <section class="abertura">
+      <div class="chamada">
+        <h1>Cada jogo, um mundo diferente.</h1>
+        <p>A Axcelest Games é um estúdio independente. Aqui ficam os nossos jogos, o que estamos fazendo agora e como falar com a gente.</p>
+        <a class="botao" href="#jogos">Ver os jogos</a>
+      </div>
+      <canvas id="emblema" role="img" aria-label="Emblema da Axcelest Games. Toque para desmontar e montar de novo."></canvas>
+    </section>
 
-    <h2>Contato</h2>
-    <p>E-mail de suporte: <a href="mailto:axcelestloop@gmail.com">axcelestloop@gmail.com</a></p>
-  </div>
+    <section id="jogos" aria-label="Jogos"></section>
+
+    <section id="diario" class="faixa">
+      <h2>Diário do estúdio</h2>
+      <ol id="entradas"></ol>
+    </section>
+
+    <section id="contato" class="faixa">
+      <h2>Fale com a gente</h2>
+      <p>Dúvidas, ideias ou um erro que você encontrou num jogo:</p>
+      <a class="email" href="mailto:axcelestloop@gmail.com">axcelestloop@gmail.com</a>
+    </section>
+
+    <section id="privacidade" class="faixa miudo">
+      <h2>Política de Privacidade</h2>
+      <p>A <strong>Axcelest Games</strong> respeita a privacidade dos jogadores. Nossos aplicativos podem exibir anúncios fornecidos por parceiros terceiros, como o <strong>Google AdMob</strong>, que podem utilizar identificadores de dispositivo e dados de uso de forma anônima para exibição de anúncios relevantes e prevenção de fraudes, em conformidade com as políticas do Google.</p>
+      <p>Não coletamos nem vendemos informações pessoais diretamente. Caso tenha dúvidas sobre esta política ou sobre nossos jogos, entre em contato pelo e-mail <a href="mailto:axcelestloop@gmail.com">axcelestloop@gmail.com</a>.</p>
+    </section>
+  </main>
 
   <footer>
-    &copy; 2026 Axcelest Games. Todos os direitos reservados.
+    <img src="img/nome.webp" alt="Axcelest Games" width="220">
+    <p>&copy; 2026 Axcelest Games. Todos os direitos reservados.</p>
   </footer>
+
+  <script src="conteudo.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
