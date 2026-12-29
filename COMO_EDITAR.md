@@ -6,7 +6,7 @@
 3. Clique em **Commit changes**. Em um ou dois minutos o site atualiza.
 
 ## Trocar a capa de um jogo
-1. Envie a imagem para a pasta `img` (Add file > Upload files). Formato deitado, ex.: 1280 x 880.
+1. Envie a imagem para a pasta `img` (Add file > Upload files). Formato deitado, quadrada, ex.: 1024 x 1024.
 2. Em `conteudo.js`, mude `capa: "img/nome-do-arquivo.png"`.
 
 ## Se o site ficar sem os jogos
@@ -14,6 +14,9 @@ Quase sempre é uma vírgula ou aspas faltando em `conteudo.js`. No histórico d
 
 ## Jogo novo com mundo próprio
 Em cada jogo, `fundo` é a cor que o site assume, `cor` é o destaque e `mundo` é a animação: `"cinzas"`, `"neon"` ou `"ceu"`.
+
+## Vídeo e capturas de um jogo
+Use os campos `video`, `poster` e `imagens` no bloco do jogo (veja o Neon Vanguard). Vídeo em MP4; pelo site do GitHub o limite é 25 MB por arquivo.
 
 ## Não apague
 - `app-ads.txt`: verificação dos anúncios do Google.

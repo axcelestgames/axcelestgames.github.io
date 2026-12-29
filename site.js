@@ -15,8 +15,10 @@
     art.dataset.acento = j.cor || '#3fe3ff';
     const capa = criar('div', 'capa');
     const img = criar('img');
-    img.src = j.capa; img.alt = 'Capa de ' + j.nome; img.loading = 'lazy';
+    img.src = j.capa; img.alt = 'Arte de ' + j.nome; img.width = img.height = 1024;
     capa.append(img);
+    // detalhes vivos sobre a arte: janela, lanterna e um par de olhos
+    if (j.mundo === 'cinzas') capa.append(criar('i', 'janela'), criar('i', 'lanterna'), criar('i', 'olhos'));
     const info = criar('div');
     info.append(criar('h3', '', j.nome), criar('p', 'status', j.status), criar('p', 'desc', j.descricao));
     if (j.link) {
@@ -25,6 +27,22 @@
       info.append(a);
     }
     art.append(capa, info);
+    if (j.video || (j.imagens || []).length) {
+      const midia = criar('div', 'midia');
+      if (j.video) {
+        const v = criar('video');
+        v.src = j.video; v.poster = j.poster || ''; v.controls = true; v.preload = 'none'; v.playsInline = true;
+        v.setAttribute('aria-label', 'Vídeo de ' + j.nome);
+        midia.append(v);
+      }
+      (j.imagens || []).forEach((caminho, i) => {
+        const a = criar('a'); a.href = caminho; a.target = '_blank';
+        const foto = criar('img'); foto.src = caminho; foto.loading = 'lazy';
+        foto.alt = 'Cena ' + (i + 1) + ' de ' + j.nome;
+        a.append(foto); midia.append(a);
+      });
+      art.append(midia);
+    }
     document.getElementById('jogos').append(art);
   }
 
@@ -46,7 +64,7 @@
   raiz.classList.add('js');
   const jogos = [...document.querySelectorAll('.jogo')];
   const observar = new IntersectionObserver(lista => lista.forEach(x => x.isIntersecting && x.target.classList.add('visto')),
-    {threshold: .2});
+    {threshold: .08});
   jogos.forEach(el => observar.observe(el));
 
   const forca = {ceu: 1, cinzas: 0, neon: 0};
@@ -67,6 +85,8 @@
 
   const ceu = document.getElementById('ceu'), c = ceu.getContext('2d');
   const graos = Array.from({length: 130}, () => [Math.random(), Math.random(), Math.random()]);
+
+  let tiros = [], inimigos = [], faiscas = [], naveY = innerHeight / 2, ultimoTiro = 0, ultimoInimigo = 0;
 
   const desenhos = {
     ceu(t, w, h, f) {
@@ -98,27 +118,74 @@
         c.beginPath(); c.arc(px, py, brasa ? .8 + z * 2 : 1 + z * 3, 0, 7); c.fill();
       });
     },
-    // chão de grade correndo, horizonte e riscos de luz
+    // a batalha do Neon Vanguard: sol, planetas, a nave que segue o dedo e os inimigos
     neon(t, w, h, f) {
-      const hz = h * .62;
-      c.lineWidth = 1.3;
-      c.strokeStyle = '#3fe3ff'; c.globalAlpha = f * .28; c.beginPath();
-      for (let i = -12; i <= 12; i++) { c.moveTo(w / 2 + i * 14, hz); c.lineTo(w / 2 + i * w * .16, h); }
-      c.stroke();
-      c.strokeStyle = '#ff3fb4';
-      for (let i = 0; i < 12; i++) {
-        const p = ((i / 12 + t / 2600) % 1) ** 2.2;
-        c.globalAlpha = f * (.12 + p * .5);
-        c.beginPath(); c.moveTo(0, hz + p * (h - hz)); c.lineTo(w, hz + p * (h - hz)); c.stroke();
+      const agora = t / 1000;
+      const brilho = (x, y, r, cor) => {
+        const g = c.createRadialGradient(x, y, r * .1, x, y, r);
+        g.addColorStop(0, cor); g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      };
+      c.globalAlpha = f * .5;
+      brilho(w * .8, h * .25, Math.max(w, h) * .45, 'rgba(120,30,190,.55)');
+      brilho(w * .15, h * .75, Math.max(w, h) * .4, 'rgba(20,110,230,.5)');
+      c.globalAlpha = f * .85;
+      brilho(w * .08, h * .14, 70, 'rgba(255,214,90,1)');
+      const planeta = (x, y, r, a, b) => {
+        const g = c.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r);
+        g.addColorStop(0, a); g.addColorStop(1, b);
+        c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      };
+      c.globalAlpha = f * .6;
+      planeta(w * .93, h * .8 + Math.sin(agora * .3) * 8, Math.min(w, h) * .12, '#e9b98a', '#5a2a1a');
+      planeta(w * .42, h * .08, 16, '#7fe0c0', '#0d3b6b');
+      for (const [x, y, z] of graos) {          // estrelas passando rápido
+        const px = (((x - agora * (.03 + z * .09)) % 1) + 1) % 1 * w;
+        c.globalAlpha = f * (.25 + z * .5); c.fillStyle = '#dff6ff';
+        c.fillRect(px, y * h, 2 + z * z * 22, 1 + z);
       }
-      graos.slice(0, 26).forEach(([x, y, z], i) => {
-        const px = ((x + t / 1000 * (.12 + z * .35)) % 1.3) * w - w * .15;
-        const py = y * hz, comp = 30 + z * 110;
-        const risco = c.createLinearGradient(px - comp, py, px, py);
-        risco.addColorStop(0, 'rgba(0,0,0,0)');
-        risco.addColorStop(1, i % 2 ? '#3fe3ff' : '#ff3fb4');
-        c.globalAlpha = f * .7; c.fillStyle = risco; c.fillRect(px - comp, py, comp, 1 + z * 2);
+      // a nave fica na borda esquerda e acompanha a altura do dedo ou do mouse
+      naveY += (Math.min(Math.max(my, 80), h - 60) - naveY) * .06;
+      const nx = Math.max(34, w * .045);
+      if (agora - ultimoTiro > .22) { tiros.push({x: nx + 20, y: naveY}); ultimoTiro = agora; }
+      if (agora - ultimoInimigo > .9) {
+        const lados = [3, 4, 5, 8][Math.random() * 4 | 0];
+        inimigos.push({x: w + 30, y: 70 + Math.random() * (h - 130), lados, v: 1.2 + Math.random() * 1.8});
+        ultimoInimigo = agora;
+      }
+      c.globalAlpha = f * .9;
+      c.fillStyle = '#6ff0ff';
+      tiros.forEach(p => { p.x += 11; c.fillRect(p.x, p.y - 1.5, 18, 3); });
+      const cores = {3: '#ffa531', 4: '#ff4747', 5: '#b35cff', 8: '#3fe8c8'};
+      inimigos.forEach(e => {
+        e.x -= e.v;
+        e.y += Math.sin(agora * 2 + e.v * 9) * .7;
+        const acerto = tiros.find(p => Math.abs(p.x - e.x) < 22 && Math.abs(p.y - e.y) < 24);
+        if (acerto) {
+          e.morto = true; acerto.x = w * 2;
+          for (let i = 0; i < 14; i++) faiscas.push({x: e.x, y: e.y, a: i / 14 * 6.28, vida: 1, cor: cores[e.lados]});
+        }
+        c.fillStyle = cores[e.lados]; c.beginPath();
+        const pontas = e.lados === 8 ? 16 : e.lados;
+        for (let i = 0; i < pontas; i++) {
+          const ang = i / pontas * 6.283 + agora * (e.lados === 8 ? 1.2 : .6);
+          const raio = e.lados === 8 && i % 2 ? 9 : 18;
+          c[i ? 'lineTo' : 'moveTo'](e.x + Math.cos(ang) * raio, e.y + Math.sin(ang) * raio);
+        }
+        c.closePath(); c.fill();
       });
+      faiscas.forEach(p => {
+        p.vida -= .03; p.x += Math.cos(p.a) * 3; p.y += Math.sin(p.a) * 3;
+        c.globalAlpha = f * Math.max(p.vida, 0); c.fillStyle = p.cor; c.fillRect(p.x, p.y, 3, 3);
+      });
+      c.globalAlpha = f;
+      c.fillStyle = '#3fe3ff';
+      c.beginPath(); c.moveTo(nx + 22, naveY); c.lineTo(nx - 14, naveY - 15); c.lineTo(nx - 6, naveY); c.lineTo(nx - 14, naveY + 15); c.fill();
+      c.strokeStyle = '#3fe3ff'; c.lineWidth = 1.5; c.globalAlpha = f * .5;
+      c.beginPath(); c.arc(nx, naveY, 26, 0, 7); c.stroke();
+      tiros = tiros.filter(p => p.x < w);
+      inimigos = inimigos.filter(e => !e.morto && e.x > -40);
+      faiscas = faiscas.filter(p => p.vida > 0);
     }
   };
 
@@ -128,6 +195,7 @@
     c.setTransform(r, 0, 0, r, 0, 0);
     c.clearRect(0, 0, w, h);
     const tempo = parado ? 0 : t;
+    if (parado) { tiros = []; inimigos = []; }
     for (const nome in forca) {
       forca[nome] += ((nome === mundo ? 1 : 0) - forca[nome]) * (parado ? 1 : .05);
       if (forca[nome] > .01) desenhos[nome](tempo, w, h, forca[nome]);
