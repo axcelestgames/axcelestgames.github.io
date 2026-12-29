@@ -12,6 +12,8 @@ const JOGOS = [
     descricao: "Terror 3D com cara de PlayStation 1. A casa dos Valença está em silêncio, a lanterna gasta pilha e o microfone escuta você.",
     capa: "img/capa-cinzas.svg",
     cor: "#ff6a3d",
+    mundo: "cinzas",      // animação do fundo: "cinzas", "neon" ou "ceu"
+    fundo: "#190605",     // cor que o site assume quando este jogo aparece
     botao: "",      // ex.: "Baixar o jogo"
     link: ""        // endereço do botão. Vazio = sem botão
   },
@@ -21,6 +23,8 @@ const JOGOS = [
     descricao: "Nosso jogo publicado na Amazon Appstore. Baixe e confira a experiência completa.",
     capa: "img/capa-neon.svg",
     cor: "#3fe3ff",
+    mundo: "neon",
+    fundo: "#12063a",
     botao: "Baixar na Amazon Appstore",
     link: "https://www.amazon.com/gp/product/B0HTSDF8PM"
   }

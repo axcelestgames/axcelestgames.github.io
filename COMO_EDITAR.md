@@ -12,6 +12,9 @@
 ## Se o site ficar sem os jogos
 Quase sempre é uma vírgula ou aspas faltando em `conteudo.js`. No histórico do arquivo dá para voltar à versão anterior.
 
+## Jogo novo com mundo próprio
+Em cada jogo, `fundo` é a cor que o site assume, `cor` é o destaque e `mundo` é a animação: `"cinzas"`, `"neon"` ou `"ceu"`.
+
 ## Não apague
 - `app-ads.txt`: verificação dos anúncios do Google.
 - A seção "Política de Privacidade" do `index.html`: as lojas podem exigir esse endereço.
